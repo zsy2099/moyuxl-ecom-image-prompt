@@ -8,7 +8,7 @@ This is the single routing table for the six upstream repos. `scripts/suite_reso
 
 | # | 仓库 Repository | 许可 License | 角色 Role | 主要资产 Key assets | 服务阶段 Stage |
 |---|---|---|---|---|---|
-| S1 | `buluslan/gpt-image2-ecommerce` | MIT | 场景模板与套图一致性引擎 | `references/scenarios/*.json`（39 个场景模板）、`references/campaign-style-lock.md`、`references/platform-constraints.md`、`references/style-blacklist.md`、`scripts/compliance_check.py` | prompt / compliance |
+| S1 | `buluslan/gpt-image2-ecommerce` | MIT | 场景模板与套图一致性引擎 | `references/scenarios/*.json`（39 个场景模板）、`references/campaign-style-lock.md`、`references/craft.md`（GPT-Image 五要素/反 AI 感/文字渲染工艺，已蒸馏为 `references/gpt-image-prompt-style.md`）、`references/platform-constraints.md`、`references/style-blacklist.md`、`scripts/compliance_check.py` | prompt / compliance |
 | S2 | `ziguishian/MxPage` | MIT | 详情页编排与多屏叙事结构 | `lib/ai/prompts/*.ts`、`lib/detail-runs/image-prompts-v4.ts`、`lib/ai/prompts/commerce-reference-patterns.ts`、`docs/detail-page-prompt-research.md` | research / storyboard / copy |
 | S3 | `millerice/OneMix` | GPL-3.0 | 中文流水线：OCR→关键字段→主图→详情图 | `backend/onemix/services/prompt_templates.py`（OCR、竞品归纳、关键字段、场景提示词） | research / prompt |
 | S4 | `liangdabiao/ecom-details-image` → 本地技能 `ecom-details-image` | 见仓库 | 已适配内置生图的执行层 | `references/templates/*`（25 个模板）、`prompts/<案例>/hero-*.txt` 与 `detail-*.txt`（真实 PDP 逐屏提示词）、`docs/case/*.jpg`（8 屏详情成图）、本地技能 `references/field-notes-2026-11.md`（Seedream 5.5 实测经验） | render / prompt |

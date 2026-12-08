@@ -26,11 +26,14 @@ Six upstream repos are merged into one pipeline and invoked as a suite. Full rou
 | 调研 research | `OneMix` → `MxPage` | 关键字段/OCR 提示词、商业研究样本 |
 | 文案 copy | `ecommerce-visual-copywriting` → `MxPage` | 图内文案规则、文案样本 |
 | 分镜 storyboard | `MxPage` → `codexQIYU` | 详情页屏序与逐屏提示词结构 |
-| 提示词 prompt | `gpt-image2-ecommerce` → `OneMix` → `codexQIYU` | 39 个场景模板、中文短语风格、prompt optimizer |
-| 生图 render | 内置 `image_gen` / `image_edit` | 直接出图，不用任何外部端点 |
+| 提示词 prompt | `gpt-image2-ecommerce` → `OneMix` → `codexQIYU` | 39 个场景模板、中文短语风格、prompt optimizer || 生图 render | 内置 `image_gen` / `image_edit` | 直接出图，不用任何外部端点 |
 | 合规 compliance | `ecommerce-visual-copywriting` → `gpt-image2` | 证据边界、禁限词、黑名单风格 |
 | 质检 qa | 五维自审（每项 ≥80）→ `codexQIYU` 清单 | 自审记录、逐屏验收 |
 | 批量 batch | `codexQIYU` → `gpt-image2` bulk 场景 | 批量清单、命名、换品 |
+
+**提示词与审美默认参考 GPT-Image 范式**：进入 prompt 阶段先读 [references/gpt-image-prompt-style.md](references/gpt-image-prompt-style.md)，按其五要素骨架（主体+材质、光、镜头、收尾）写短生产简报，套用反 AI 感六招与文字渲染三招。审美基线为低饱和、单一主光源、非对称、留白 ≥35%、材质可触；禁写 `hyperreal / 8k / flawless / perfect / professional photography` 这类把画面推向“修图大片”的词。
+
+Prompt and aesthetics default to the GPT-Image grammar: [references/gpt-image-prompt-style.md](references/gpt-image-prompt-style.md) — five-element brief, six anti-AI-tell moves, text-rendering rules, and a low-saturation, single-key-light, asymmetric, material-first baseline.
 
 **自动调用契约 / Auto-call contract**
 
