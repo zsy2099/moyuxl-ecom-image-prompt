@@ -1,6 +1,6 @@
 ---
 name: moyuxl-ecom-image-prompt
-description: 拆解参考图并把视觉手法迁移到用户产品；或从产品图/基础资料出发，检索可核验信息，策划详情页并输出逐屏生产级豆包生图执行稿。内置「电商详情图套件自动路由」：整合 MxPage、OneMix、gpt-image2-ecommerce、ecom-details-image、ecommerce-visual-copywriting、codexQIYU-image-workflow 六个源并按阶段自动取用，用户说“详情图全套/整套详情页/16 屏/主图套系/场景图/A+/换品/批量生图/电商视觉全链路”时直接按套件执行，不再询问用哪个仓库。详情页只有产品图/零散身份规格且无完整合格卖点集时，先交付调研卖点大纲并经用户确认。适用于参考反推、主图套系、整套详情页和稀疏资料补全。不用于纯文案、普通修图或翻译。
+description: 拆解参考图并把视觉手法迁移到用户产品；或从产品图/基础资料出发，检索可核验信息，策划详情页并输出逐屏生产级豆包生图执行稿。内置「电商详情图套件自动路由」：整合 MxPage、OneMix、gpt-image2-ecommerce、ecom-details-image、ecommerce-visual-copywriting、codexQIYU-image-workflow 六个源并按阶段自动取用，用户说“详情图全套/整套详情页/16 屏/主图套系/场景图/A+/换品/批量生图/电商视觉全链路”时直接按套件执行，不再询问用哪个仓库。内置「工业爆炸图自动路由」：用户说“爆炸图/爆炸分解/拆解图/装配图/结构分解/专利附图/产品手册图/exploded view”时，按产品品类自动分层并生成 16:9 纯白正交 45° 提示词。详情页只有产品图/零散身份规格且无完整合格卖点集时，先交付调研卖点大纲并经用户确认。适用于参考反推、主图套系、整套详情页、结构展示和稀疏资料补全。不用于纯文案、普通修图或翻译。
 ---
 
 # 电商图片反推与详情页设计
@@ -42,6 +42,23 @@ Prompt and aesthetics default to the GPT-Image grammar: [references/gpt-image-pr
 3. 出图一律走内置 `image_gen`（文生图）与 `image_edit`（有产品图时保一致）；**不执行六个源里任何需要 API key 的脚本，也不向用户索要 key 或写 `.env`**。
 4. 交付时在末尾附一行套件体检结果：`python3 scripts/suite_resolve.py --check` 为 `ok` 才宣称“套件可用”；某源缺失则该阶段降级并在交付说明里写清降级点。
 5. 上游更新后先 `git -C /home/user/repos/<repo> pull`，再跑 `--check` 复核路径，不在 SKILL.md 里硬编码上游文件路径。
+
+## 工业爆炸图自动路由 / Exploded-View Auto-Routing
+
+命中 `爆炸图 / 爆炸分解 / 拆解图 / 分解视图 / 装配图 / 结构分解 / 专利附图 / 产品手册图 / exploded view / assembly diagram` 时，**直接切到本模板**，不在电商场景体系里出图。规则、分层表与提示词母版见 [references/exploded-view.md](references/exploded-view.md)。
+
+| 步骤 | 动作 |
+|---|---|
+| 1 品类判定 | 从产品名识别品类（笔记本/手机/耳机/相机/键盘/小家电），未知走 `通用` 并声明“结构示意，非拆机实测” |
+| 2 生成提示词 | `python3 scripts/exploded_view.py --product <品类> --json`，拿到分层清单、尺寸与自足提示词 |
+| 3 出图 | 内置 `image_gen`，默认 16:9 纯白、正交 45°、等距分层、无遮挡 |
+| 4 验收 | 查漏件/重件、层序是否合装配逻辑、有无透视、有无阴影溢出、序号是否可读 |
+
+**Exploded-view contract**
+
+1. 命中触发词即调用，不询问风格与比例；用户另指定比例时按 `--ratio` 覆盖。
+2. 图上只放数字序号，零件名称放版外；不复制第三方 logo、丝印与序列号。
+3. 与电商详情体系隔离：不加场景、道具、氛围光、包装与人手；一次只出一张结构图。
 
 ## 何时不用
 
@@ -133,6 +150,7 @@ Prompt and aesthetics default to the GPT-Image grammar: [references/gpt-image-pr
 ## Router Rules
 
 - 参考图迁移走模式一；产品资料策划走模式二；两者同时先隔离参考事实再混合执行。纯文案、普通修图、翻译和只评价图片不触发。
+- 爆炸图/装配图/专利附图类需求走「工业爆炸图自动路由」，用 `scripts/exploded_view.py` 生成提示词；不与详情页屏序、场景族混跑。
 
 ## Compact Workflow
 
