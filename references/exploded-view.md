@@ -39,7 +39,59 @@ This template produces assembly-logic exploded views for product manuals, patent
 | 阴影 | 极淡接触影或全无 | 不溢出到背景 |
 | 标注 | 可选细线编号 01–NN | 仅数字序号，不写长名称，避免文字错漏；名称放版外 |
 
-## 2. 提示词母版 / Master prompt
+## 2. 材质光影体系 / Material & Light System
+
+爆炸图不再只有白底。按**产品材质 + 使用场景 + 发布用途**选影调；同一套零件清单换风格不换结构。
+
+Exploded views are no longer white-only. Pick a look from product material, usage context and publishing purpose; the part stack stays identical across looks.
+
+### 2.1 六种影调预设 / Six look presets
+
+| 代号 | 名称 | 背景 | 光 | 适用 | 气质 |
+|---|---|---|---|---|---|
+| `white` | 纯白技术版 | #FFFFFF 无渐变 | 三向均匀 5500–6000K，几乎无影 | 产品手册、专利附图、BOM 校图 | 克制、可印刷 |
+| `graphite` | 深石墨高级版 | #1B1B1D→#2B2B2E 微渐变 | 冷主光 5600K + 单侧轮廓光，深压暗部 | 3C 旗舰、笔记本、手机、耳机 | 高级、精密、发布会级 |
+| `warm_studio` | 暖灰影棚版 | #E9E3D8→#DCD3C4 渐变 | 4000K 柔主光 + 大面积反光板，长软影 | 相机、皮具、家具、咖啡器具 | 温润、材质感强 |
+| `colorfield` | 色域编辑版 | 单一低饱和色场（墨绿/沙色/藏青/砖红） | 45° 单向光，硬边轮廓，留白大 | 社媒、海报、品牌视觉 | 编辑感、强识别 |
+| `blueprint` | 蓝图 / 线稿版 | 深蓝 #0E2A47 或纯白 | 无写实光，线宽统一，剖面加排线 | 专利、结构说明、教学 | 工程、权威 |
+| `material_scene` | 材质对位版 | 台面即产品材质（拉丝钢/混凝土/胡桃木/亚麻） | 低角度掠射光，突出纹理 | 家居、工具、硬件、乐器 | 真实、可触 |
+
+用法：`scripts/exploded_view.py --product 笔记本 --style graphite`。不给 `--style` 时按 2.2 自动选。
+
+### 2.2 品类 → 影调路由 / Category → look
+
+| 品类 | 默认 | 备选 | 理由 |
+|---|---|---|---|
+| 笔记本 laptop | `graphite` | `white`（手册）、`colorfield`（海报） | 阳极氧化铝/镁合金在深底上轮廓最清晰 |
+| 手机 phone | `graphite` | `colorfield`、`white` | 玻璃与金属需要暗场压反射 |
+| 耳机 earbuds | `warm_studio` | `graphite`、`white` | 小件需要柔光避免高光炸点 |
+| 相机 camera | `warm_studio` | `material_scene`（皮革/黄铜） | 皮革、镁合金、玻璃混合材质 |
+| 键盘 keyboard | `material_scene` | `colorfield`、`white` | 键帽与木/铝桌面形成材质对照 |
+| 小家电 appliance | `white` | `warm_studio` | 厨房语境偏明亮干净 |
+| 家具/工具 furniture | `material_scene` | `warm_studio` | 木纹、混凝土、金属需要掠射光 |
+
+### 2.3 材质响应规则 / Material response
+
+| 材质 | 粗糙度 | 高光 | 注意事项 |
+|---|---|---|---|
+| 阳极氧化铝 | 0.35–0.45 | 窄长条高光，沿棱边连续 | 不要镜面反射环境，避免塑料感 |
+| 镁合金/哑光黑 | 0.5–0.6 | 极宽柔光，弱高光 | 靠轮廓光分离层，不靠提亮 |
+| 玻璃/屏幕 | 0.05–0.1 | 一条暗反射带，不是白斑 | 反射里不放环境物，保持纯净 |
+| 铜/热管 | 0.25 | 暖金属高光，面积小 | 不能比主体更亮，否则抢视觉 |
+| PCB | 0.6 | 几乎无高光 | 保留阻焊绿与丝印层次，不镀亮 |
+| 橡胶/脚垫 | 0.8–0.9 | 无高光 | 用接触影说明存在 |
+| 皮革 | 0.55 | 掠射光下显出粒面 | 不要磨皮，保留使用痕迹 |
+
+### 2.4 2026 审美基线 / 2026 baseline
+
+- 低饱和、单主光 + 大面积反光，暗部保留细节不糊死；
+- 背景只做**微渐变或单色场**，不加光斑、烟雾、镜头光晕、粒子；
+- 色板取自产品自身材质（铝银/石墨黑/铜金/皮革棕），最多一个强调色；
+- 高光受控：宁可少一个亮点，也不要一片反光；
+- 留白 ≥25%，标签区独立成列，不压零件；
+- 禁：`cyberpunk neon`、`holographic`、`floating glow rings`、`energy lines` 这类装饰性特效。
+
+## 3. 提示词母版 / Master prompt
 
 ### 构图分支 / Composition branch（实测结论）
 

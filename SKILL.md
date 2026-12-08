@@ -1,6 +1,6 @@
 ---
 name: moyuxl-ecom-image-prompt
-description: 拆解参考图并把视觉手法迁移到用户产品；或从产品图/基础资料出发，检索可核验信息，策划详情页并输出逐屏生产级豆包生图执行稿。内置「电商详情图套件自动路由」：整合 MxPage、OneMix、gpt-image2-ecommerce、ecom-details-image、ecommerce-visual-copywriting、codexQIYU-image-workflow 六个源并按阶段自动取用，用户说“详情图全套/整套详情页/16 屏/主图套系/场景图/A+/换品/批量生图/电商视觉全链路”时直接按套件执行，不再询问用哪个仓库。内置「工业爆炸图自动路由」：用户说“爆炸图/爆炸分解/拆解图/装配图/结构分解/专利附图/产品手册图/exploded view”时，按产品品类自动分层并生成 16:9 纯白正交 45° 提示词。详情页只有产品图/零散身份规格且无完整合格卖点集时，先交付调研卖点大纲并经用户确认。适用于参考反推、主图套系、整套详情页、结构展示和稀疏资料补全。不用于纯文案、普通修图或翻译。
+description: 拆解参考图并把视觉手法迁移到用户产品；或从产品图/基础资料出发，检索可核验信息，策划详情页并输出逐屏生产级豆包生图执行稿。内置「电商详情图套件自动路由」：整合 MxPage、OneMix、gpt-image2-ecommerce、ecom-details-image、ecommerce-visual-copywriting、codexQIYU-image-workflow 六个源并按阶段自动取用，用户说“详情图全套/整套详情页/16 屏/主图套系/场景图/A+/换品/批量生图/电商视觉全链路”时直接按套件执行，不再询问用哪个仓库。内置「工业爆炸图自动路由」：用户说“爆炸图/爆炸分解/拆解图/装配图/结构分解/专利附图/产品手册图/exploded view”时，按产品品类自动分层，并从纯白/深石墨/暖灰/色域/蓝图/材质对位六种影调中按材质与用途自动匹配，生成 16:9 正交 45° 提示词。详情页只有产品图/零散身份规格且无完整合格卖点集时，先交付调研卖点大纲并经用户确认。适用于参考反推、主图套系、整套详情页、结构展示和稀疏资料补全。不用于纯文案、普通修图或翻译。
 ---
 
 # 电商图片反推与详情页设计
@@ -50,7 +50,7 @@ Prompt and aesthetics default to the GPT-Image grammar: [references/gpt-image-pr
 | 步骤 | 动作 |
 |---|---|
 | 1 品类判定 | 从产品名识别品类（笔记本/手机/耳机/相机/键盘/小家电），未知走 `通用` 并声明“结构示意，非拆机实测” |
-| 2 生成提示词 | `python3 scripts/exploded_view.py --product <品类> --json`，拿到分层清单、尺寸与自足提示词 |
+| 2 生成提示词 | `python3 scripts/exploded_view.py --product <品类> --json`；影调用 `--style white/graphite/warm_studio/colorfield/blueprint/material_scene`，不指定则按品类与材质自动选 |
 | 3 出图 | 内置 `image_gen`，默认 16:9 纯白、正交 45°、等距分层、无遮挡 |
 | 4 验收 | 查漏件/重件、层序是否合装配逻辑、有无透视、有无阴影溢出、序号是否可读 |
 
