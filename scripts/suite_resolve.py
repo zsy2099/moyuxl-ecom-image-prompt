@@ -86,8 +86,11 @@ SOURCES = [
         "license": "见仓库",
         "role": "已适配 image_gen / image_edit 的执行规则",
         "assets": [
+            ("templates", "references/templates/*"),
+            ("prompt_cases", "prompts/*/*.txt"),
+            ("case_images", "docs/case/*.jpg"),
             ("skill_md", "SKILL.md"),
-            ("field_notes", "references/field-notes-2026-11.md"),
+            ("field_notes", "references/field-notes-2026-11.md", True, True),
         ],
         "stages": ["render", "prompt"],
     },
@@ -175,9 +178,24 @@ def resolve(src: dict) -> dict:
     }
     if not base:
         return out
-    for label, pattern in src["assets"]:
+    for asset in src["assets"]:
+        label, pattern = asset[0], asset[1]
+        optional = asset[2] if len(asset) > 2 else False
+        skill_fallback = asset[3] if len(asset) > 3 else False
         hits = sorted(str(p) for p in base.glob(pattern))
-        out["assets"].append({"label": label, "pattern": pattern, "count": len(hits), "paths": hits[:3]})
+        if not hits and skill_fallback and src.get("skill"):
+            alt = SKILL_ROOT / src["skill"]
+            if alt.is_dir() and alt != base:
+                hits = sorted(str(p) for p in alt.glob(pattern))
+        out["assets"].append(
+            {
+                "label": label,
+                "pattern": pattern,
+                "optional": optional,
+                "count": len(hits),
+                "paths": hits[:3],
+            }
+        )
     return out
 
 
@@ -227,7 +245,7 @@ def main() -> int:
                 problems.append(f"{r['id']} {r['repo']} 未安装")
                 continue
             for a in r["assets"]:
-                if a["count"] == 0:
+                if a["count"] == 0 and not a.get("optional"):
                     problems.append(f"{r['id']} {r['repo']} 缺少 {a['pattern']}")
         dates = {r["id"]: git_date(Path(r["base"])) for r in rows if r["base"]}
         report = {"ok": not problems, "problems": problems, "last_commit": dates}

@@ -11,7 +11,7 @@ This is the single routing table for the six upstream repos. `scripts/suite_reso
 | S1 | `buluslan/gpt-image2-ecommerce` | MIT | 场景模板与套图一致性引擎 | `references/scenarios/*.json`（39 个场景模板）、`references/campaign-style-lock.md`、`references/platform-constraints.md`、`references/style-blacklist.md`、`scripts/compliance_check.py` | prompt / compliance |
 | S2 | `ziguishian/MxPage` | MIT | 详情页编排与多屏叙事结构 | `lib/ai/prompts/*.ts`、`lib/detail-runs/image-prompts-v4.ts`、`lib/ai/prompts/commerce-reference-patterns.ts`、`docs/detail-page-prompt-research.md` | research / storyboard / copy |
 | S3 | `millerice/OneMix` | GPL-3.0 | 中文流水线：OCR→关键字段→主图→详情图 | `backend/onemix/services/prompt_templates.py`（OCR、竞品归纳、关键字段、场景提示词） | research / prompt |
-| S4 | `liangdabiao/ecom-details-image` → 本地技能 `ecom-details-image` | 见仓库 | 已适配内置生图的执行层 | `SKILL.md`、`references/field-notes-2026-11.md` | render / prompt |
+| S4 | `liangdabiao/ecom-details-image` → 本地技能 `ecom-details-image` | 见仓库 | 已适配内置生图的执行层 | `references/templates/*`（25 个模板）、`prompts/<案例>/hero-*.txt` 与 `detail-*.txt`（真实 PDP 逐屏提示词）、`docs/case/*.jpg`（8 屏详情成图）、本地技能 `references/field-notes-2026-11.md`（Seedream 5.5 实测经验） | render / prompt |
 | S5 | `feichanggege/ecommerce-visual-copywriting-skill` → 本地技能 `ecommerce-visual-copywriting` | MIT | 合规、证据、五维自审、平台 playbook | `references/compliance-rules.md`、`copy-quality-rules.md`、`platform-playbooks.md`、`output-contracts.md`、`source-notes.md`、`category-notes.md` | compliance / copy / qa |
 | S6 | `QIYU-JACKMAN/codexQIYU-image-workflow` | 见仓库 | 批处理、精确复刻、修图子技能库 | `ecommerce-image-workflow 2/skills/`（10 个子技能）、`references/prompt-guidelines.md`、`quality-checklist.md`、`gpt-image-2-prompt-optimizer.md` | prompt / batch / qa |
 
@@ -65,4 +65,15 @@ This is the single routing table for the six upstream repos. `scripts/suite_reso
 
 ## 6. 更新与同步 / Sync
 
-六个仓库均为 `zsy2099` 下的独立 fork，`.github/workflows/sync-weekly.yml` 每周一 08:00（北京）自动跟随父仓库；作者改名或迁移也会跟随。本地 `/home/user/repos/<repo>` 由 `git pull` 更新，路由脚本按 glob 定位，因此上游改目录结构时优先看 `--check` 输出再调整。
+六个仓库中五个在 `zsy2099` 下有独立 fork，`.github/workflows/sync-weekly.yml` 每周一 08:00（北京）自动跟随父仓库，作者改名或迁移也会跟随。
+
+S4（`ecom-details-image`）另有两条通道：仓库 `zsy2099/ecom-details-image` 建仓被 GitHub 限流时，本地 `/home/user/repos/ecom-details-image` 直接克隆作者仓库，用 `scripts/update_sources.sh` 一键刷新，不依赖 fork。
+
+本地刷新与体检：
+
+```bash
+bash scripts/update_sources.sh        # 六个源逐仓快进，失败自动回落到作者仓库
+python3 scripts/suite_resolve.py --check
+```
+
+脚本按 glob 定位资产，因此上游改目录结构时先看 `--check` 输出再调整，不在 SKILL.md 里硬编码路径。
