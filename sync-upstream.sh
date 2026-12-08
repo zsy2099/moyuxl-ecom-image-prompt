@@ -22,15 +22,17 @@ LOCAL_BRANCH="$(git rev-parse --abbrev-ref HEAD)"
 if [ -z "$UPSTREAM_URL" ]; then
   UPSTREAM_URL=""
   if command -v gh >/dev/null 2>&1 && gh auth status >/dev/null 2>&1; then
-    REPO_SLUG="$(gh repo view --json nameWithOwner --jq .nameWithOwner 2>/dev/null || true)"
-    PARENT="$(gh api "repos/${REPO_SLUG}" --jq '.parent.full_name // empty' 2>/dev/null || true)"
-    if [ -z "${PARENT:-}" ]; then
-      PARENT="$(gh repo view --json parent --jq '.parent.owner.login + "/" + .parent.name' 2>/dev/null || true)"
+    # 从 origin 地址解析仓库 slug（gh repo view 在多 remote 时会误判成 upstream）
+    ORIGIN_URL="$(git remote get-url origin 2>/dev/null || true)"
+    REPO_SLUG="$(printf '%s' "$ORIGIN_URL" | sed -E 's#^(https://github\.com/|git@github\.com:)##; s#\.git$##')"
+    PARENT=""
+    if [ -n "$REPO_SLUG" ]; then
+      PARENT="$(gh api "repos/${REPO_SLUG}" --jq '.parent.full_name // empty' 2>/dev/null || true)"
     fi
     if [ -n "${PARENT:-}" ]; then
       UPSTREAM_URL="https://github.com/${PARENT}.git"
       echo "上游来源: fork 父仓库（自动跟随）-> $PARENT"
-    elif [ -n "${REPO_SLUG:-}" ]; then
+    else
       echo "⚠️  未找到 fork 父仓库关联，改用默认地址。"
     fi
   fi
