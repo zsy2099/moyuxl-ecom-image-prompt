@@ -23,7 +23,10 @@ if [ -z "$UPSTREAM_URL" ]; then
   UPSTREAM_URL=""
   if command -v gh >/dev/null 2>&1 && gh auth status >/dev/null 2>&1; then
     REPO_SLUG="$(gh repo view --json nameWithOwner --jq .nameWithOwner 2>/dev/null || true)"
-    PARENT="$(gh repo view --json parent --jq '.parent.nameWithOwner // empty' 2>/dev/null || true)"
+    PARENT="$(gh api "repos/${REPO_SLUG}" --jq '.parent.full_name // empty' 2>/dev/null || true)"
+    if [ -z "${PARENT:-}" ]; then
+      PARENT="$(gh repo view --json parent --jq '.parent.owner.login + "/" + .parent.name' 2>/dev/null || true)"
+    fi
     if [ -n "${PARENT:-}" ]; then
       UPSTREAM_URL="https://github.com/${PARENT}.git"
       echo "上游来源: fork 父仓库（自动跟随）-> $PARENT"

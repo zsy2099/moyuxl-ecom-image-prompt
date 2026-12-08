@@ -57,7 +57,10 @@ jobs:
           URL="${INPUT_URL:-}"
           SOURCE="手工指定"
           if [ -z "$URL" ]; then
-            PARENT="$(gh repo view "$GITHUB_REPOSITORY" --json parent --jq '.parent.nameWithOwner // empty' 2>/dev/null || true)"
+            PARENT="$(gh api "repos/$GITHUB_REPOSITORY" --jq '.parent.full_name // empty' 2>/dev/null || true)"
+            if [ -z "$PARENT" ]; then
+              PARENT="$(gh repo view "$GITHUB_REPOSITORY" --json parent --jq '.parent.owner.login + "/" + .parent.name' 2>/dev/null || true)"
+            fi
             if [ -n "$PARENT" ]; then
               URL="https://github.com/${PARENT}.git"
               SOURCE="fork 父仓库（自动跟随）"
