@@ -31,7 +31,7 @@ Six upstream repos are merged into one pipeline and invoked as a suite. Full rou
 | 质检 qa | 五维自审（每项 ≥80）→ `codexQIYU` 清单 | 自审记录、逐屏验收 |
 | 批量 batch | `codexQIYU` → `gpt-image2` bulk 场景 | 批量清单、命名、换品 |
 
-**提示词与审美默认参考 GPT-Image 范式**：进入 prompt 阶段先读 [references/gpt-image-prompt-style.md](references/gpt-image-prompt-style.md)，按其五要素骨架（主体+材质、光、镜头、收尾）写短生产简报，套用反 AI 感六招与文字渲染三招。审美基线为低饱和、单一主光源、非对称、留白 ≥35%、材质可触；禁写 `hyperreal / 8k / flawless / perfect / professional photography` 这类把画面推向“修图大片”的词。
+**提示词与审美默认参考 GPT-Image 范式**：进入 prompt 阶段先读 [references/gpt-image-prompt-style.md](references/gpt-image-prompt-style.md)，按其七段式骨架（交付物/场景/主体/细节/光/镜头/文字/约束）写短生产简报，套用反 AI 感六招与文字渲染三招。审美**由产品与场景推导**，不套固定风格：先用 `scripts/aesthetic_profile.py --category <品类> --scene <场景>` 取参数（列在 [references/aesthetic-matrix.json](references/aesthetic-matrix.json)，7 品类 × 5 场景），再叠加 2026 趋势层校正。基线为低饱和、单一主光源、非对称、留白 ≥35%、材质可触；禁写 `hyperreal / 8k / flawless / perfect / professional photography`。
 
 Prompt and aesthetics default to the GPT-Image grammar: [references/gpt-image-prompt-style.md](references/gpt-image-prompt-style.md) — five-element brief, six anti-AI-tell moves, text-rendering rules, and a low-saturation, single-key-light, asymmetric, material-first baseline.
 

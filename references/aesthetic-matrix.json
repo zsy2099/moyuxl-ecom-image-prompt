@@ -1,0 +1,140 @@
+{
+  "version": "2026-12",
+  "note": "审美参数矩阵：产品物理属性 + 购买场景 => 光/镜头/道具/色彩/文字。趋势层见 references/gpt-image-prompt-style.md 第 1 节。",
+  "scenes": {
+    "早餐办公": {
+      "label": "早餐 / 办公桌",
+      "buyer_moment": "白天、清醒、要效率，边吃边工作",
+      "kelvin": "5000-5500K",
+      "light": "侧窗自然光，柔但有方向，亮部干净、影短而清晰",
+      "props": ["马克杯", "笔记本或托盘", "亚麻餐巾"],
+      "palette": ["暖白 #F7F4EF", "浅木 #C9A227 的低饱和版", "点缀色一处"],
+      "composition": "俯拍 45° 或平视微俯，主体偏左，右侧留白放文字",
+      "mood": "清爽、有秩序、不摆拍",
+      "avoid": ["暗调背景", "重道具堆叠", "大量蒸汽"]
+    },
+    "追剧夜": {
+      "label": "夜晚 / 独处追剧",
+      "buyer_moment": "夜里、放松、一个人、手边零食",
+      "kelvin": "3000-3400K",
+      "light": "单一暖灯局部光，画面右下压暗，长影，屏幕冷光作极弱补光",
+      "props": ["遥控器或平板一角", "玻璃杯", "毛毯褶皱"],
+      "palette": ["深炭 #2B2B28", "暖棕", "一点冷蓝作对比"],
+      "composition": "低机位平视，主体偏右，左侧大面积暗部留白",
+      "mood": "松弛、私密、有生活痕迹",
+      "avoid": ["均匀白光", "大面积高光", "干净到不像家"]
+    },
+    "送礼": {
+      "label": "送礼 / 节庆",
+      "buyer_moment": "要体面、要不出错、重视包装与质感",
+      "kelvin": "4000K",
+      "light": "柔和顶侧光 + 轻微轮廓光，影短而柔，材质要有光泽层次",
+      "props": ["礼盒", "缎带", "一张空白卡纸"],
+      "palette": ["墨绿或深炭", "暖金 #B08350", "米白"],
+      "composition": "对称或近对称，留白 ≥45%，主体居中偏上",
+      "mood": "克制、贵、不用力",
+      "avoid": ["大红大金", "廉价亮面", "过多装饰"]
+    },
+    "厨房烹饪": {
+      "label": "厨房 / 现做",
+      "buyer_moment": "正在用、要新鲜、要看得到火候与食材",
+      "kelvin": "4500K",
+      "light": "侧逆光打蒸汽与油光，影偏硬，允许高光过一点",
+      "props": ["砧板", "陶碗", "少量生食材"],
+      "palette": ["原木", "陶土", "深绿点缀"],
+      "composition": "近景微距，手部入画一角，动线从左下入",
+      "mood": "有烟火气、不过度精致",
+      "avoid": ["冷白光", "无菌感", "完美摆盘"]
+    },
+    "户外随行": {
+      "label": "户外 / 通勤携带",
+      "buyer_moment": "路上、随时吃、要方便",
+      "kelvin": "5600-6000K",
+      "light": "自然日光偏硬，天空作背景，影清晰",
+      "props": ["帆布包", "保温杯", "草地或石面"],
+      "palette": ["天空浅蓝", "草绿", "牛皮纸色"],
+      "composition": "平视，主体占 40%，背景适度虚化",
+      "mood": "轻快、真实、有风感",
+      "avoid": ["棚拍感", "纯白背景", "过度饱和"]
+    }
+  },
+  "categories": {
+    "坚果炒货": {
+      "label": "瓜子 / 坚果 / 果干",
+      "physics": "小颗粒散装、哑光壳、有碎屑与油润感、包装多为牛皮纸或复合膜",
+      "material_cues": ["matte shell with faint sheen", "visible paper fiber", "a few broken kernels", "fine crumbs on linen"],
+      "light": "侧光或侧逆光打壳面微光，接触影清晰，避免大面积硬反光",
+      "lens": "85mm look, f/2.8，俯拍 30-45° 或平视微俯",
+      "props_max": 1,
+      "text": "主标 6-10 字宋体，副标一行，单屏文字块 ≤3",
+      "risks": ["颗粒被画成塑料球", "壳纹消失", "散落籽粒重复排列"],
+      "prompt_seed": "a matte kraft pouch of roasted sunflower seeds, a handful of seeds scattered with a few broken kernels"
+    },
+    "茶叶": {
+      "label": "散茶 / 茶包 / 茶器",
+      "physics": "干燥叶片、易碎、颜色跨度大、常配器皿",
+      "material_cues": ["dry curled leaves", "matte ceramic cup", "faint steam", "water ring on wood"],
+      "light": "半逆光打叶片边缘透光，水面一点高光，影柔",
+      "lens": "100mm macro look, f/4，俯拍或 30° 斜俯",
+      "props_max": 2,
+      "text": "主标 4-8 字，竖排可行，留白大",
+      "risks": ["茶叶被画成草药", "蒸汽成烟雾", "水痕不自然"],
+      "prompt_seed": "loose dry tea leaves in a matte ceramic dish, faint steam from a small cup"
+    },
+    "咖啡器具": {
+      "label": "手冲 / 杯具 / 器具",
+      "physics": "陶瓷、玻璃、金属、木质，几何明确，反光强",
+      "material_cues": ["matte ceramic", "frosted glass", "oak collar grain", "soft specular highlight"],
+      "light": "大柔光箱左上 45°，黑旗压多余反光，保留一条高光带",
+      "lens": "50-85mm look, f/4，平视微俯，产品占 35-40%",
+      "props_max": 2,
+      "text": "几何无衬线 + 细线图标，信息图可用",
+      "risks": ["陶瓷变塑料", "玻璃通透感缺失", "高光过曝成白块"],
+      "prompt_seed": "a white ceramic pour-over dripper with an oak collar, matte glaze, soft specular highlight"
+    },
+    "家居纺织": {
+      "label": "床品 / 布艺 / 地毯",
+      "physics": "大面积织物、褶皱、纹理密度高、颜色柔和",
+      "material_cues": ["visible weave", "soft fold", "linen slub texture", "gentle shadow in the fold"],
+      "light": "侧窗光扫过褶皱，明暗过渡长，避免平光",
+      "lens": "35-50mm look, f/4-5.6，平视或斜俯，带空间尺度",
+      "props_max": 2,
+      "text": "大留白，细字重，少装饰",
+      "risks": ["纹理被磨平", "褶皱过于规则", "色偏成灰"],
+      "prompt_seed": "washed linen bedding with visible weave and soft folds, side window light"
+    },
+    "个护美妆": {
+      "label": "护肤 / 洗护 / 香氛",
+      "physics": "瓶罐几何、玻璃/塑料、液体质地、色相讲究",
+      "material_cues": ["frosted glass with amber serum", "droplet on the rim", "soft caustic light", "clean label edge"],
+      "light": "背光或侧逆光透瓶，底部一点反射，影干净",
+      "lens": "100mm macro look, f/5.6，平视，产品占 30-45%",
+      "props_max": 1,
+      "text": "极简，字距拉开，单行主标",
+      "risks": ["液体颜色过饱和", "瓶身变形", "标签文字乱码"],
+      "prompt_seed": "a frosted glass bottle of amber serum on wet stone, backlit rim light"
+    },
+    "服装配饰": {
+      "label": "服饰 / 包袋 / 首饰",
+      "physics": "垂坠、褶皱、金属光泽、随身形变化",
+      "material_cues": ["natural drape", "fabric weave close-up", "brushed metal", "soft contact shadow"],
+      "light": "大柔光 + 轮廓光分离背景，影柔长",
+      "lens": "50-85mm look, f/2.8-4，平视，全身或半身入画",
+      "props_max": 1,
+      "text": "杂志式排版，主标可压图，字重对比强",
+      "risks": ["版型变形", "金属成塑料", "配饰比例失真"],
+      "prompt_seed": "a brushed metal necklace on natural linen, soft key light with rim separation"
+    },
+    "生鲜水果": {
+      "label": "水果 / 蔬菜 / 生鲜",
+      "physics": "含水、表皮有蜡质或绒毛、切面多汁、易氧化",
+      "material_cues": ["dewy skin", "water droplets", "juicy cut surface", "natural blemish"],
+      "light": "侧逆光打水光与绒毛，切面高光，影清晰",
+      "lens": "85mm look, f/2.8，平视或微俯，近景",
+      "props_max": 1,
+      "text": "短标 + 产地信息，字号可大",
+      "risks": ["水果被画成塑料模型", "切面结构错误", "水珠排列规则"],
+      "prompt_seed": "fresh oranges with dewy skin and one cut half showing juicy segments, side backlight"
+    }
+  }
+}

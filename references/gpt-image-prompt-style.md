@@ -1,111 +1,178 @@
-# GPT-Image 提示词范式与审美基线 / GPT-Image prompt grammar & aesthetic baseline
+# GPT-Image 提示词逻辑 + 2026 顶级电商审美 / Prompt logic & 2026 aesthetic baseline
 
-本文件把 `gpt-image2-ecommerce`（buluslan）与 `codexQIYU-image-workflow` 里针对 GPT-Image 系列的提示词工艺，蒸馏成**可直接投喂本软件内置生图**的规则。它约束“怎么写”和“长什么样”，不改变事实与合规边界。
+**只借两样东西：GPT-Image 2.x 的提示词组织方式，和 2026 年头部电商的视觉标准。模型不用它的** —— 本软件固定使用内置 `seedream_5.5`（当前可用的最新最强档），出图走 `image_gen` / `image_edit`，不接任何外部端点、不配 key。
 
-Distilled from the GPT-Image prompting craft in the two upstream repositories, rewritten for the built-in generator of this platform. It governs *how to write* and *how it should look*; it never overrides factual or compliance boundaries.
+Borrow only two things: the prompt organization of GPT-Image 2.x and the 2026 top-tier e-commerce visual standard. **The model is not borrowed** — this platform uses the built-in `seedream_5.5` via `image_gen` / `image_edit`, with no external endpoint or key.
 
-## 1. 审美基线 / Aesthetic baseline
+**审美不是套风格**：先看产品物理属性（材质、表面、尺度），再看购买场景（什么时候、在哪儿、和谁），最后用 2026 趋势层校正。同一 SKU 换场景换光换色温，产品结构与字标不变。
 
-GPT-Image 系的默认审美是“修过的广告大片”，直接照抄会出 AI 味。要主动把画面拉向真实：
+---
 
-| 维度 | 基线 | 反例（禁） |
+## 1. 2026 审美基线 / 2026 aesthetic baseline
+
+### 1.1 双层图模型（Dual-layer）
+
+2026 年头部店铺不再争论“白底还是场景”，而是把一套图拆成两层<RichMediaReference>["https://orauria.com/posts/visual-commerce-2026-white-background"]</RichMediaReference>：
+
+| 层 | 作用 | 画面要求 |
 |---|---|---|
-| 真实感 | 可触的材质、可见的微观结构 | 塑料感、磨皮感、体积光泛滥 |
-| 光 | **单一主光源 + 明确方向**，有衰减与投影 | 均匀平光、无影、四角泛光 |
-| 色 | 低饱和、同色系、单一强调色 | 高饱和撞色、彩虹渐变、霓虹 |
-| 构图 | 非对称、留白 ≥35%，主体偏一侧 | 完全居中对称、塞满画面 |
-| 景深 | 50–85mm 视角，f/2.8–f/4 浅景深 | 全景深、广角畸变 |
-| 质感细节 | 纸纹、木纹、籽粒碎屑、布褶、微反光 | 光滑无瑕、无环境接触影 |
-| 文字 | 少而大、短句、块状排布 | 长段落、小字密排、多字体混用 |
+| Layer 1 事实层 | 首图 / 主图槽位 1，过审与比价 | 纯净中性底、颜色准确、结构准确、标签清晰、边缘干净；白底要真白（#FFFFFF，不偏蓝不偏灰），影要柔但有 |
+| Layer 2 故事层 | 槽位 2–8、广告、社媒 | 4–8 张场景族，同一个买家时刻、**同一套光逻辑**，含细节微距与尺度参照 |
 
-## 2. 五要素骨架 / Five-element skeleton
+硬规则：**一个 SKU 只允许一个世界**。场景族里光位、色温、道具材质必须一致，允许变的只有景别和动作；“一张好看但光是另一个方向”的图直接判废。
 
-一条生产级 prompt 是**短生产简报**，不是形容词堆。五要素齐了图才稳：
+### 1.2 减法审美（Attention detox）
 
-| 要素 | 写法 | 示例 |
+2026 的高级的做法是“算过的随意”，不是堆道具<RichMediaReference>["https://airphoto.jp/blog/photo-119"]</RichMediaReference>：
+
+- 道具**最多一件**，且必须是“用过的状态”（半杯水、翻开的书、散落几粒），不是全新摆拍。
+- 留白当主角：主体占比 35%–55%，留白 ≥35%。
+- **不消灭影子**：侧光 / 半逆光，保留长影与光斑，用光影交代时间感（清晨 / 午后）。
+- 质感靠清晰度而非磨皮：亚麻的粗、纸的纤维、壳的微光、果仁的油润，都要能看见。
+- 修图只做“让人想摸”，不做“比实物更好看”——过度锐化和纹理幻觉会带来退货<RichMediaReference>["https://www.colorexpertsbd.com/blog/current-trends-in-ecommerce-product-photos/"]</RichMediaReference>。
+
+### 1.3 极简有机（Minimalist organic）
+
+木质、石材、亚麻、牛皮纸这类**原材料质感**作为唯一场景语言，配大面积柔光和柔和过渡<RichMediaReference>["https://www.designkit.com/blog/lifestyle-product-photography-trends"]</RichMediaReference>。适合食品、家居、个护。特征是：低饱和、同色系、单一强调色（暖金 / 鼠尾草绿 / 陶土红择一）。
+
+---
+
+## 2. 提示词结构 / Prompt structure
+
+GPT-Image 2.x 的官方写法是“**先定义交付物，再按标签分段，最后写约束**”，不用迷信特殊语法<RichMediaReference>["http://www.shturl.cc/02b610dfc0ce94a6e55e87bfe96b10e1"]</RichMediaReference>。落到本软件，固定七段：
+
+```text
+DELIVERABLE: 用途 + 画幅 + 平台，例：天猫详情页第 3 屏，3:4，竖版
+SCENE: 环境、时间、背景材质、氛围
+SUBJECT: 主体 + 材质名词 + 状态（不是形容词）
+DETAILS: 必须看见的微观细节（纤维、褶皱、籽粒、油光、接触影）
+LIGHT: 光源性质 + 方向 + 衰减 + 色温
+LENS: 焦段观感 + 景深 + 视角（俯拍 30–45° / 平视微俯）
+TEXT: 逐字字符串（引号内）+ 位置 + 字体 + 字号关系 + 只出现一次
+CONSTRAINTS: 不许出现的东西（水印、多余文字、logo、竞品包装、变形）
+```
+
+写不满七段不是问题，**缺 SCENE / LIGHT / CONSTRAINTS 才是问题**——这三段缺失是“发灰、发平、乱加字”的主因。
+
+### 2.1 材质优先原则
+
+`matte kraft paper with visible fiber` 给了反射率、颗粒、光泽三重约束；`premium` 一个约束都没给。所有主体描述先问一句：**材质名词写了吗？**
+
+### 2.2 光的写法
+
+不写光 = 模型给平光。必须写三件事：**性质**（柔光 / 硬光 / 半逆光）、**方向**（左上 45°、右侧逆光）、**衰减**（向右侧渐弱、接触影清晰）。这是拉开“高级”和“淘宝图”的第一变量。
+
+---
+
+## 3. 文字与版式 / Text and layout
+
+### 3.1 文字渲染
+
+- 逐字写在引号里：`render the text "当季原味" (EXACT, verbatim, no extra characters)`。
+- 中文每行 ≤8 字；英文长词逐字母拼：`"B-U-G-U-N-I-A-O" spelled letter by letter`。
+- 字体写具体：`Song-style serif, medium weight` / `geometric sans-serif, bold`。
+- 加一句 `appears once, perfectly legible`，再补 `no extra text`。
+- 出图后逐字核对；错字用 `image_edit` 局部改，不整张重出。
+
+### 3.2 版式分区（内置模型必写三句）
+
+GPT 系列对“文字放在上方空白”这类空间指令遵循度高；内置模型倾向把文字印到产品上。实测有效的写法：
+
+1. `LAYOUT: product occupies lower 55%, slightly right of center`
+2. `TYPOGRAPHY, placed only in the empty background above the product, never on the product:`
+3. `the package surface is completely blank: no text, no logo, no label`
+
+仍串位就两步走：先出无字场景图 → `image_edit` 按 `top 18% area` / `bottom strip` 分区排字，一次一组。
+
+---
+
+## 4. 反 AI 感 / Anti-AI-tell
+
+模型默认输出“修过的广告大片”，要主动拉回真实：
+
+| 招 | 写法 | 适用 |
 |---|---|---|
-| Subject | 主体 + **材质名词** | `matte kraft pouch of sunflower seeds`，不是 `nice package` |
-| Material-first | 材质优先于形容词 | `unbleached paper fiber, visible crease` |
-| Light | 显式写光位与性质 | `soft north-window light from upper left, gentle falloff` |
-| Lens / ratio | 镜头语言 + 构图 | `85mm look, f/2.8, centered-left composition, 40% negative space` |
-| Finish | 收尾定风格化程度 | `commercial food photography, natural color, subtle grain` |
+| 设备锚定 | `shot on iPhone 15 Pro` | UGC、买家秀、社媒 |
+| 胶片微颗粒 | `Kodak Portra 400 feel, subtle grain` | 生活方式、场景族 |
+| 可见瑕疵 | `one soft crease on the pouch, a few broken kernels` | 实拍类全部 |
+| 纪实语言 | `candid, unposed` | 使用中场景 |
+| 非对称 | `off-center, unequal negative space` | 几乎全部 |
+| 保留影 | `long soft shadow to the right, light falls off toward the edge` | 几乎全部 |
 
-**为什么材质优先**：模型对材质名词的像素还原远稳于形容词。`matte ceramic` 给了反射率、颗粒、光泽三重约束，`elegant` 一个约束都没给。
+**禁写**：`hyperreal`、`8k`、`ultra detailed`、`flawless`、`perfect`、`masterpiece`、`best quality`、单独的 `professional photography`。这些词把画面推向修图大片分布。
 
-## 3. 反 AI 感六招 / Six anti-AI-tell moves
-
-模型默认输出“统计平均的修图照”，必须显式拉离。按场景选用，**不要全上**。
-
-| 招 | 写法 | 适用 | 不适用 |
-|---|---|---|---|
-| 设备锚定 | `shot on iPhone 15 Pro` | UGC、买家秀、直播切片、社媒 | 主图、A+、KV |
-| 胶片色 | `Kodak Portra 400 feel, subtle grain` | 生活方式、场景图 | 白底主图 |
-| 可见瑕疵 | `subtle crease on pouch, a few scattered seeds, faint reflection` | 全部实拍类 | 信息图 |
-| 纪实语言 | `candid, unposed, natural moment` | 场景、使用中 | 棚拍主图 |
-| 非对称 | `off-center subject, unequal negative space` | 几乎全部 | 尺寸规格图 |
-| 自然光衰减 | `light falls off toward the right edge, soft contact shadow` | 几乎全部 | 纯白底 |
-
-**绝对不要写**：`hyperreal`、`8k`、`ultra detailed`、`flawless`、`perfect`、`masterpiece`、`best quality`、`professional photography`（单独出现时）。这些词把输出推向“修图大片”分布，是 AI 味的主要来源。
-
-## 4. 文字渲染 / Text rendering
-
-扩散模型不“写字”，是“画字”，所以规则是**少、大、短、包起来**。
-
-1. **引号包裹 + 显式约束**：`render the text "当季原味" (EXACT, verbatim, no extra characters), appears once, perfectly legible`。
-2. **短句优先**：中文每行 ≤8 字，英文单词 ≤1 行；长文案拆成 2–3 个独立文字块，各自写坐标与字号。
-3. **逐字母兜底**：英文品牌名 ≥5 字母时用 `"B-U-G-U-N-I-A-O" spelled letter by letter`；中文用逐字分隔“布·谷·鸟”，并给字号下限。
-4. **字体描述要具体**：写 `Song-style serif, medium weight` 或 `geometric sans-serif, bold`，不写 `fancy font`。
-5. **出图后必校对**：文字错优先 `image_edit` 局部改字，不整张重生成；中文错字率高，交付前逐字 OCR / 目视核对。
-
-## 4.5 版式控制：内置模型与 GPT 的关键差异 / Layout control
-
-GPT-Image 系列对“文字区在画面上半部分空白处”这类**空间指令**遵循度高；内置模型更倾向把文字**画到产品表面上**（因为训练数据里文字多印在包装上）。实测对比：
-
-- 只写 `42% negative space at the top for typography` → 文字被排到包装正面。
-- 改成分区 + 否证双写后一次通过：`the upper 42% of the frame is completely empty background reserved for typography` + `text placed only in that empty background, never on the product` + `the pouch surface is completely blank: no text, no logo, no label`。
-
-**固定写法（三句必写）**
-
-1. `LAYOUT:` 明确产品占画面百分比与位置（如 lower 55%, slightly right of center）。
-2. `TYPOGRAPHY, placed only in the empty background above the product, never on the product:` 后接逐字文字块。
-3. `the package surface is completely blank: no text, no logo, no label` —— 否定句必须单独成句。
-
-**兜底两步法**：文字密集屏（≥4 个文字块）或一次仍串位时，先生成无字场景图，再用 `image_edit` 按“top 18% area / bottom strip”分区排字，一次只加一组文字。这样版式可控，且改字不用重出整张。
+---
 
 ## 5. 编辑保真 / Edit fidelity
-`image_edit` 只做“最小必要修改”，一次只改一件事：
 
-- 明写**只改什么**：`change only the headline text area; keep packaging, product shape, logo, lighting and background unchanged`。
-- 明写**不许动什么**：包装结构、字标、颜色、logo 位置、籽粒分布。
-- 改文字时给区域描述（`top 18% area`），不要给模糊的“上面”。
-- 局部改完再整体看一遍光比是否断裂。
+`image_edit` 只做最小必要修改，一次一件：
 
-## 6. 从 GPT 通道到本软件 / Mapping to this platform
+- 明写改什么：`change only the headline text area`。
+- 明写保什么：`keep packaging geometry, label position, product color, lighting direction and background unchanged`。
+- 明写不许加什么：`no added props, no added text, no logo`。
+- 改完检查光比是否断裂、产品是否被“美化”改形。
 
-| 上游做法 | 本软件落地 |
+---
+
+## 6. 映射到本软件 / Mapping
+
+| 上游能力 | 本软件做法 |
 |---|---|
-| `gpt-image-2.5-flare` / `sunburst` 双模型路由 | 统一用 `seedream_5.5`；探索稿与定稿靠“重出 vs 局部改”区分，不切模型 |
+| GPT-Image-2.6 Flare / Sunburst 双模型 | **不用**；统一 `seedream_5.5`，探索稿与定稿靠“重出 vs 局部改”区分 |
 | `quality: low/medium/high` | 用尺寸与 prompt 精度控制：草稿 1024 级，定稿 1330×1773（3:4） |
-| `imagegen.sh` + `IMAGE_API_KEY` | **不执行**；`image_gen`（文生图）/ `image_edit`（保产品） |
-| 英文 prompt + 英文文字 | 主体描述可用英文（模型遵循更稳），**图内中文文字一律写在引号里并逐字列出** |
-| Step 7 `compliance_check.py` | 合规仍走 S5 `compliance-rules.md`，脚本不跑 |
+| `imagegen.sh` + key | **不执行**；`image_gen` / `image_edit` |
+| 英文 prompt | 主体描述用英文（遵循更稳），图内中文逐字写引号 |
+| `compliance_check.py` | 不跑；合规走 S5 `compliance-rules.md` |
 
-## 7. 食物类默认参数 / Food defaults
+---
 
-瓜子、坚果这类高频品类，直接套这组参数起手，再按品牌微调：
+## 7. 从产品与场景推导审美 / Derive aesthetics from product & scenario
 
-- 底色：暖白 `#F7F4EF` 或深炭 `#2B2B28`；同一套图只用一种底色体系
-- 光：左上 45° 柔光 + 右侧自然衰减，接触影清晰可见
-- 镜头：`85mm look, f/2.8`，俯拍 30–45° 或平视微俯
-- 道具：亚麻布、原木托盘、牛皮纸、少量散落籽粒（**不写品牌、不写竞品包装**）
-- 质感关键词：`visible paper fiber`、`matte shell with faint sheen`、`a few broken kernels`、`natural color, no saturation boost`
-- 文字：主标 6–10 字宋体、副标 4–6 字、单一暖金强调色；单屏文字块 ≤3 个
+审美不是套风格，是**从产品物理属性与购买场景推出来的结论**。固定顺序：
 
-## 8. 交付前自检 / Pre-delivery check
+1. **物理属性**：形状、尺度、材质、表面（哑光 / 反光 / 透明）、颜色跨度 → 决定光型与镜头。
+   高反光与透明要压反光保一条高光带；粗糙哑光要靠侧光打质感；小颗粒散装要俯拍 + 浅景深 + 少量散落。
+2. **购买场景**：什么时候吃、和谁、在哪儿 → 决定色温、环境、道具、构图。
+   早餐与办公是 5000–5500K 的清爽侧窗光；夜里追剧是 3000–3400K 的单点暖灯 + 压暗；送礼是 4000K 的对称留白。
+3. **品类视觉语法**：这个品类买家真正要看什么（食品看壳纹与油润、茶看叶片与水痕、器具看高光与几何、家居看织物纹理与褶皱）。
+4. **2026 趋势层**（可调，不是必须）：双层图、减法审美、极简有机、诚实细节。趋势只用来校正“过时感”，不能覆盖前三步的物理事实。
+5. **约束层**：品牌色、平台尺寸与规则、合规主张、禁止出现的元素。
 
-1. 五要素是否齐全，材质是否点名（不是形容词）。
-2. 是否出现禁词；是否只剩平光、无接触影。
-3. 留白是否 ≥35%，主体是否非对称。
-4. 每个文字块是否是逐字字符串、字号是否可读、是否只出现一次。
-5. 产品结构、包装、字标是否与实物/参考一致，没被“美化”改形。
-6. 主张类文字（非油炸/零添加/有机）是否有证据支撑，无证据是否已删。
+**矩阵与脚本**：`references/aesthetic-matrix.json` 收录 7 个品类 × 5 个场景的参数（底、色温、光、镜头、构图、道具上限、材质词、避坑）；`scripts/aesthetic_profile.py` 按品类与场景现场推出参数并生成七段式提示词骨架：
+
+```bash
+python3 scripts/aesthetic_profile.py --list
+python3 scripts/aesthetic_profile.py --category 坚果炒货 --scene 追剧夜 --platform 抖音
+python3 scripts/aesthetic_profile.py --category 茶叶 --scene 早餐办公 --json
+```
+
+**判断标准**：同一品牌、同一产品，换场景就该换光与色温（夜场要暖、要暗、要生活痕迹；早餐要亮、要净、要秩序），但**产品结构、包装、字标、品牌色不许变**。这就是“一套图一个世界，不同场景不同房间”。
+
+未收录的品类按上面五步自行推导，并把结论写进项目执行稿，不只依赖矩阵。
+
+---
+
+## 8. 食品类起手参数（矩阵默认值，可被第 7 节覆盖） / Food starting point
+
+下面是矩阵对“坚果炒货 × 早餐办公”的默认取值，换场景以 `aesthetic_profile.py` 的输出为准：
+
+- 底色：暖白 `#F7F4EF` 或深炭 `#2B2B28`；一套图只用一种体系
+- 光：左上 45° 柔光（大柔光箱），右侧自然衰减，长影向右，接触影清晰
+- 镜头：`85mm look, f/2.8`，俯拍 30–45°
+- 道具：亚麻布 / 原木托盘 / 牛皮纸，**最多一件**，其余用“散落几粒”代替
+- 质感词：`visible paper fiber`、`matte shell with faint sheen`、`a few broken kernels`、`natural color, no saturation boost`
+- 文字：主标 6–10 字宋体、副标 4–6 字、单一暖金强调色、单屏文字块 ≤3
+
+---
+
+## 9. 交付前九条硬指标 / Nine hard checks
+
+1. 材质名词是否点名，是否只是形容词。
+2. 光是否有方向、有衰减、有接触影（不是平光）。
+3. 留白 ≥35%，主体是否非对称。
+4. 道具是否 ≤1 件，是否有“用过的状态”。
+5. 色彩是否 ≤3 色、是否同色系、是否单一强调色。
+6. 场景族内光位与色温是否一致（一个 SKU 一个世界）。
+7. 每个文字块是否逐字、只出现一次、字号可读、≤3 块。
+8. 产品结构 / 包装 / 字标是否与实物一致，是否被过度锐化或改形。
+9. 主张类文字（非油炸 / 零添加 / 有机）是否有证据，无证据是否已删。
