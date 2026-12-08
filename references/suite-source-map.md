@@ -65,11 +65,9 @@ This is the single routing table for the six upstream repos. `scripts/suite_reso
 
 ## 6. 更新与同步 / Sync
 
-六个仓库中五个在 `zsy2099` 下有独立 fork，`.github/workflows/sync-weekly.yml` 每周一 08:00（北京）自动跟随父仓库，作者改名或迁移也会跟随。
+六个源在 `zsy2099` 下均为独立 fork，`.github/workflows/sync-weekly.yml` 每周一 08:00（北京）自动跟随父仓库，作者改名或迁移也会跟随。截至 2026-12-08，18 个镜像仓库（六源 + 其余电商仓库）全部 `active` 且首跑 `success`。
 
-S4（`ecom-details-image`）另有两条通道：仓库 `zsy2099/ecom-details-image` 建仓被 GitHub 限流时，本地 `/home/user/repos/ecom-details-image` 直接克隆作者仓库，用 `scripts/update_sources.sh` 一键刷新，不依赖 fork。
-
-本地刷新与体检：
+本地刷新与体检（fork 已自动周更，本地目录按需手动快进）：
 
 ```bash
 bash scripts/update_sources.sh        # 六个源逐仓快进，失败自动回落到作者仓库
